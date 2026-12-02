@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#182d29" />
-  <meta name="description" content="用40道生活化选择题，发现你的人生主线任务。一个无需后端、可离线运行的趣味人格测试。" />
+  <meta name="description" content="40道生活化选择题，发现你的人生主线任务。完成测试可生成专属高清分享海报，并附扫码回到测试首页的二维码。" />
   <title>你的人生主线任务是什么？｜趣味人格测试</title>
   <style>
     :root {
@@ -135,6 +135,32 @@
     .footer { margin-top: 30px; text-align: center; color: #92978d; font-size: 10px; letter-spacing: .12em; line-height: 1.9; }
     .toast { position: fixed; left: 50%; bottom: 24px; z-index: 20; transform: translate(-50%, 20px); padding: 11px 18px; color: #fff; background: #203f36; border-radius: 3px; box-shadow: 0 8px 24px rgba(0,0,0,.18); font-size: 12px; opacity: 0; pointer-events: none; transition: all .25s ease; }
     .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    .result-metric { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 4px 18px; max-width: 430px; margin-top: 30px; padding: 18px 20px; border: 1px solid rgba(231,207,159,.28); background: rgba(8,28,23,.18); }
+    .metric-label { color: rgba(247,242,231,.72); font-size: 11px; letter-spacing: .16em; }
+    .result-metric strong { grid-row: span 2; color: #efd39c; font-family: var(--serif); font-size: 42px; line-height: 1; font-weight: 500; }
+    .result-metric strong small { font-family: var(--sans); font-size: 13px; font-weight: 400; }
+    .metric-note { color: rgba(247,242,231,.48); font-size: 10px; }
+    .qr-share-panel { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-top: 16px; padding: 26px 30px; background: linear-gradient(120deg, #f8f5ed, #eee7d8); border: 1px solid rgba(181,139,75,.28); }
+    .qr-copy { max-width: 560px; }
+    .qr-kicker { color: var(--gold); font-size: 10px; letter-spacing: .22em; }
+    .qr-copy h3 { margin: 10px 0; color: var(--jade); font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .qr-copy p { margin: 0 0 13px; color: #68746c; font-size: 12px; line-height: 1.9; }
+    .site-url { color: #8d6a35; font-size: 11px; text-decoration: none; overflow-wrap: anywhere; }
+    .qr-frame { flex: 0 0 142px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px; background: #fff; border: 1px solid rgba(181,139,75,.32); }
+    .qr-frame img { display: block; width: 116px; height: 116px; image-rendering: pixelated; }
+    .qr-frame span { color: var(--jade); font-size: 10px; letter-spacing: .08em; }
+    @media (max-width: 640px) {
+      .result-metric { max-width: 100%; }
+      .qr-share-panel { align-items: flex-start; padding: 20px 16px; gap: 12px; }
+      .qr-copy h3 { font-size: 18px; }
+      .qr-frame { flex-basis: 112px; padding: 7px; }
+      .qr-frame img { width: 96px; height: 96px; }
+      .qr-frame span { font-size: 9px; }
+      .result-actions { gap: 8px; }
+      .result-actions button { padding-left: 14px; padding-right: 14px; font-size: 11px; }
+    }
+
     @media (max-width: 640px) {
       .shell { width: min(100% - 24px, 980px); padding-top: 16px; }
       .topbar { margin-bottom: 18px; }
@@ -228,6 +254,11 @@
             <p class="result-tagline" id="resultTagline"></p>
             <p class="result-summary" id="resultSummary"></p>
             <div class="result-stamp">✦ 已解锁专属人生任务档案</div>
+            <div class="result-metric">
+              <span class="metric-label">你的主线契合指数</span>
+              <strong id="matchScore">--<small>/100</small></strong>
+              <span class="metric-note">趣味倾向指数 · 不是科学测评概率</span>
+            </div>
           </div>
         </div>
         <div class="result-grid">
@@ -242,11 +273,24 @@
           </section>
           <section class="info-card wide easter-egg"><h3 class="info-heading">趣味彩蛋 · 系统偷偷告诉你</h3><p id="easterText"></p></section>
         </div>
+        <section class="qr-share-panel" aria-label="扫码参与测试">
+          <div class="qr-copy">
+            <span class="qr-kicker">PASS THE QUEST ON</span>
+            <h3>把这条人生主线，分享给下一个人</h3>
+            <p>朋友扫码即可重新进入测试首页，开启属于自己的 40 道生活选择题。</p>
+            <a class="site-url" href="https://yanjiehan9-boop.github.io/life-quest-test/" target="_blank" rel="noopener">yanjiehan9-boop.github.io/life-quest-test</a>
+          </div>
+          <div class="qr-frame">
+            <img id="siteQr" alt="扫码进入人生主线测试" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAq4AAAKuCAIAAADvnQlRAAAN7ElEQVR42u3du5HjZhSEUVGFIBSGTOVvrakwlAVkb9WWFquZnz197zkBDIkX5ys4/brv+zcAYKvfnQIAkAIAgBQAAKQAACAFAAApAABIAQBACgAAUgAAkAIAgBQAAKQAACAFAAApAABIAQBACgAAUgAAkAIAgBQAAKQAACAFAAApAABIAQBACgAAUgAAkAIAgBQAAKQAACAFAAApAABIAQBACgAAUgAAkAIAgBQAAKQAACAFAAApAABIAQBACgAAUgAAkAIAgBQAAKQAACAFAAApAABIAQBACgAAUgAAkAIAgBQAAKQAAEgBAEAKAABSAADY5mr5on/89aer9VP/fPv7089ny99sOZ+br/uJIzrxG9Jy3VvOp99kbwUAACkAAEgBAEAKAABSAACQAgCAFAAApAAAIAUAACkAAEgBAEAKAABSAAA47pp3SC1LUM9lF8BOfHp2y65lRdDT4Q55/xN34tP9JnsrAABIAQBACgAAUgAAkAIAgBQAAKQAACAFAAApAABIAQBACgAAUgAAkAIAwHHX5oPfvFCX/Z7ZtUPba1//6ThxNbN3yPNPz35Pv8neCgAAUgAAkAIAgBQAAKQAACAFAAApAABIAQBACgAAUgAAkAIAgBQAAKQAAFDpcgp2yu65nfj057LrZy3XqOWI5n169szjrQAAIAUAACkAAEgBAEAKAABSAACQAgCAFAAApAAAIAUAACkAAEgBAEAKAACVLBPyEyc2zVp257LHfuJ7tqwyzruXsmfeMiHeCgAAUgAAkAIAgBQAAKQAACAFAAApAABSAACQAgCAFAAApAAAIAUAACkAAAy3eplw81pXds+tZe3wxKdnj71lazH7vG++mn6TvRUAAKQAACAFAAApAABIAQBACgAAUgAAkAIAgBQAAKQAACAFAAApAABIAQCg0sBlwuz62TzZPbfs32y5k1s29zbfS9nNvZatRbwVAACkAAAgBQAAKQAASAEAQAoAAFIAAJACAIAUAACkAAAgBQAAKQAASAEA4H963fftLCy0eals3kZcy/k88T1bPh28FQAApAAAIAUAACkAAEgBAEAKAABSAACQAgCAFAAApAAAIAUAACkAAEgBAOCga/PBz9tza9ncy56lrJbr7ulInc95V/PEdZ93J3sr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" />
+            <span>扫码开启你的主线</span>
+          </div>
+        </section>
         <div class="result-actions">
-          <button id="shareBtn" class="primary-btn" type="button">分享我的人生主线 ↗</button>
+          <button id="posterBtn" class="primary-btn" type="button">生成专属分享海报 ↓</button>
+          <button id="shareBtn" class="secondary-btn" type="button">分享结果 ↗</button>
           <button id="restartBtn" class="secondary-btn" type="button">重新测试</button>
         </div>
-        <p class="share-hint">适合截图分享｜长按保存结果页，或使用上方按钮分享文字结果</p>
+        <p class="share-hint">海报为 3:4 竖版高清 PNG，已附网站二维码；扫码可直接回到测试首页。</p>
       </div>
     </section>
 
@@ -497,6 +541,10 @@
       document.getElementById("easterText").textContent = result.easter;
       document.getElementById("secondaryTitle").textContent = outcomes[secondary].title;
       document.getElementById("secondaryLine").textContent = outcomes[secondary].tagline;
+      const topScore = scores[primary];
+      const runnerUp = scores[secondary];
+      const matchIndex = Math.max(72, Math.min(96, Math.round(72 + ((topScore - runnerUp) / Math.max(topScore, 1)) * 24)));
+      document.getElementById("matchScore").innerHTML = `${matchIndex}<small>/100</small>`;
 
       const maxScore = Math.max(...Object.values(scores), 1);
       const scoreList = document.getElementById("scoreList");
@@ -564,6 +612,130 @@
       currentIndex = 0;
       answers = Array(questions.length).fill(null);
       showView(startView);
+    });
+
+
+    async function createSharePoster() {
+      const resultData = window.currentQuizResult;
+      if (!resultData) return;
+      const result = outcomes[resultData.primary];
+      const side = outcomes[resultData.secondary];
+      const match = document.getElementById("matchScore").textContent.replace("/100", "");
+      const canvas = document.createElement("canvas");
+      canvas.width = 1080;
+      canvas.height = 1440;
+      const ctx = canvas.getContext("2d");
+      const bg = ctx.createLinearGradient(0, 0, 1080, 1440);
+      bg.addColorStop(0, "#f5f0e5");
+      bg.addColorStop(1, "#e9e1d1");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1080, 1440);
+
+      // Delicate paper grain and ornamental frame.
+      ctx.strokeStyle = "rgba(151,117,65,.28)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(42, 42, 996, 1356);
+      ctx.strokeStyle = "rgba(151,117,65,.12)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(58, 58, 964, 1324);
+
+      const panel = ctx.createLinearGradient(70, 90, 1010, 1000);
+      panel.addColorStop(0, "#15382f");
+      panel.addColorStop(1, "#315d4e");
+      ctx.fillStyle = panel;
+      ctx.fillRect(78, 82, 924, 910);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(231,207,159,.22)";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(930, 170, 210, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(930, 170, 245, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#e7cf9f";
+      ctx.font = "500 24px sans-serif";
+      ctx.fillText("LIFE QUEST  ·  人生主线档案", 142, 175);
+
+      ctx.fillStyle = "#f7f2e7";
+      ctx.font = "500 82px 'Noto Serif SC', 'Songti SC', serif";
+      wrapCanvasText(ctx, result.title, 142, 330, 790, 105);
+
+      ctx.fillStyle = "#e7cf9f";
+      ctx.font = "36px 'Noto Serif SC', 'Songti SC', serif";
+      wrapCanvasText(ctx, result.tagline, 142, 430, 790, 58);
+
+      ctx.fillStyle = "rgba(247,242,231,.82)";
+      ctx.font = "25px sans-serif";
+      wrapCanvasText(ctx, result.summary, 142, 565, 770, 48, 3);
+
+      ctx.strokeStyle = "rgba(231,207,159,.4)";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(142, 790); ctx.lineTo(938, 790); ctx.stroke();
+
+      ctx.fillStyle = "#e7cf9f";
+      ctx.font = "22px sans-serif";
+      ctx.fillText("主线契合指数", 142, 850);
+      ctx.fillStyle = "#f1d59f";
+      ctx.font = "500 70px Georgia, serif";
+      ctx.fillText(`${match}/100`, 142, 935);
+      ctx.fillStyle = "rgba(247,242,231,.68)";
+      ctx.font = "21px sans-serif";
+      ctx.fillText(`隐藏副线  ·  ${side.title}`, 485, 925);
+
+      ctx.fillStyle = "#315247";
+      ctx.font = "26px 'Noto Serif SC', 'Songti SC', serif";
+      ctx.fillText("下一章节，继续由你书写。", 112, 1080);
+      ctx.fillStyle = "#7b806f";
+      ctx.font = "19px sans-serif";
+      ctx.fillText("扫码重新开启测试，把你的人生主线分享给朋友", 112, 1128);
+
+      const qr = new Image();
+      qr.src = document.getElementById("siteQr").src;
+      await new Promise((resolve, reject) => {
+        qr.onload = resolve;
+        qr.onerror = reject;
+      });
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(760, 1040, 190, 190);
+      ctx.drawImage(qr, 772, 1052, 166, 166);
+
+      ctx.fillStyle = "#8b7047";
+      ctx.font = "18px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("SCAN TO TAKE THE QUIZ", 855, 1260);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#8b806e";
+      ctx.font = "18px sans-serif";
+      ctx.fillText("人生主线研究所  ·  趣味人格测试", 112, 1320);
+      ctx.fillText("仅供娱乐与自我探索，不构成专业心理评估", 112, 1355);
+
+      const link = document.createElement("a");
+      link.download = `人生主线-${result.title}-分享海报.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+      showToast("专属高清海报已生成，二维码可直接跳转测试首页！");
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2) {
+      let line = "";
+      let lines = 0;
+      for (const char of Array.from(text)) {
+        const test = line + char;
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, y + lines * lineHeight);
+          lines++;
+          line = char;
+          if (lines >= maxLines) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line && lines < maxLines) ctx.fillText(line, x, y + lines * lineHeight);
+    }
+
+    document.getElementById("posterBtn").addEventListener("click", () => {
+      createSharePoster().catch(() => showToast("海报生成失败，请尝试使用浏览器截图分享。"));
     });
 
     document.getElementById("shareBtn").addEventListener("click", async () => {
