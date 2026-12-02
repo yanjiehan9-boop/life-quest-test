@@ -400,45 +400,316 @@
       .qr-share-panel { padding: 16px 13px; }
     }
 
+  
+    /* Friendly kitten-house visual system: warm paper, soft watercolor, rounded cards */
+    body {
+      background:
+        radial-gradient(circle at 8% 10%, rgba(245, 207, 165, .27), transparent 27%),
+        radial-gradient(circle at 92% 20%, rgba(190, 218, 198, .32), transparent 29%),
+        radial-gradient(circle at 78% 92%, rgba(245, 207, 217, .22), transparent 27%),
+        #fbf6ed;
+    }
+    .topbar { padding: 18px 0 22px; }
+    .brand-mark {
+      display: grid; place-items: center;
+      color: #fffaf1; background: #86a48e;
+      border: 0; border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(90, 123, 98, .16);
+      font-size: 17px;
+    }
+    .brand { color: #567461; font-weight: 600; }
+    .top-note { color: #b18b67; letter-spacing: .16em; }
+
+    .hero {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(260px, .75fr);
+      align-items: center;
+      gap: clamp(18px, 3vw, 42px);
+      padding: clamp(28px, 5vw, 58px);
+      border: 1px solid rgba(202, 166, 119, .34);
+      border-radius: 30px;
+      color: #405f50;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(255,255,255,.82), transparent 31%),
+        linear-gradient(128deg, #fffaf1 0%, #eff4e9 57%, #f8e9df 100%);
+      box-shadow: 0 22px 56px rgba(118, 94, 65, .10);
+    }
+    .hero::before {
+      width: 260px; height: 260px; right: 12%; top: -150px;
+      border-color: rgba(192, 151, 94, .22);
+      box-shadow: 0 0 0 24px rgba(192,151,94,.035), 0 0 0 48px rgba(192,151,94,.025);
+    }
+    .hero::after {
+      width: 150px; height: 150px; right: 8%; bottom: -100px;
+      border-color: rgba(126, 160, 133, .2);
+      border-radius: 34px;
+    }
+    .hero-content { max-width: 100%; }
+    .eyebrow {
+      color: #a77c4a; letter-spacing: .10em; font-weight: 700;
+      padding: 8px 13px; border-radius: 999px;
+      background: rgba(255,255,255,.58);
+      border: 1px solid rgba(194, 151, 92, .18);
+    }
+    .eyebrow::before { display: none; }
+    h1 { color: #496d59; font-size: clamp(40px, 6vw, 68px); line-height: 1.13; }
+    h1 span { color: #cb9860; }
+    .hero-desc { color: #718176; max-width: 530px; line-height: 2.05; }
+    .hero-meta { color: #718176; gap: 12px; }
+    .hero-meta span {
+      padding: 8px 12px; border: 1px solid rgba(125, 157, 132, .18);
+      border-radius: 999px; background: rgba(255,255,255,.55);
+    }
+    .hero-meta b { color: #bd8c53; }
+    .primary-btn {
+      min-height: 52px; border-radius: 999px; padding: 0 26px;
+      color: #fffdf7; background: linear-gradient(135deg, #83a28a, #658b75);
+      box-shadow: 0 10px 24px rgba(91, 128, 101, .19);
+      letter-spacing: .04em; font-weight: 700;
+    }
+    .primary-btn:hover { background: linear-gradient(135deg, #75977d, #587d68); }
+    .hero-foot { color: #9a9c8b; margin-top: 24px; letter-spacing: .05em; }
+
+    .hero-mascot-card {
+      position: relative; z-index: 1; justify-self: center;
+      width: min(100%, 320px); min-height: 390px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 14px 18px 18px;
+      border: 1px solid rgba(197, 160, 113, .28);
+      border-radius: 30px;
+      background: rgba(255, 253, 247, .66);
+      box-shadow: 0 18px 38px rgba(109, 91, 66, .10);
+      transform: rotate(1.2deg);
+    }
+    .mascot-speech {
+      position: relative; z-index: 2;
+      margin: 0 auto -8px; padding: 10px 14px;
+      color: #607c68; background: #fffdf8;
+      border: 1px solid rgba(135, 166, 139, .25);
+      border-radius: 18px 18px 18px 4px;
+      font-size: 12px; font-weight: 700;
+      box-shadow: 0 6px 16px rgba(83, 106, 85, .08);
+    }
+    .hero-mascot-card img {
+      display: block; width: 100%; height: 270px;
+      object-fit: contain; object-position: center;
+      filter: drop-shadow(0 10px 12px rgba(93, 73, 52, .12));
+    }
+    .mascot-caption { display: flex; flex-direction: column; gap: 5px; text-align: center; }
+    .mascot-caption span { color: #b78a54; font-size: 10px; letter-spacing: .12em; }
+    .mascot-caption strong { color: #55725f; font: 500 17px var(--serif); }
+    .mascot-spark { position: absolute; color: #d7ad70; pointer-events: none; }
+    .spark-one { top: 62px; right: 28px; font-size: 22px; }
+    .spark-two { bottom: 86px; left: 21px; font-size: 25px; color: #d99b9b; }
+
+    .intro-strip {
+      gap: 12px; margin-top: 18px; background: transparent; border: 0;
+    }
+    .intro-strip div {
+      padding: 20px 19px; border-radius: 19px;
+      border: 1px solid rgba(143, 166, 141, .2);
+      background: rgba(255, 253, 247, .82);
+      box-shadow: 0 8px 22px rgba(103, 91, 69, .045);
+    }
+    .intro-strip strong { color: #5d7a65; font-size: 14px; }
+    .intro-strip small { color: #879085; line-height: 1.8; }
+
+    .archetype-gallery {
+      margin-top: 24px; padding: 28px 22px 22px;
+      border-radius: 24px; border: 1px solid rgba(202, 166, 119, .27);
+      background: rgba(255, 253, 247, .84);
+      box-shadow: 0 14px 38px rgba(108, 91, 68, .06);
+    }
+    .gallery-heading span { color: #b48757; letter-spacing: .16em; }
+    .gallery-heading h2 { color: #55745f; }
+    .gallery-heading p { color: #879085; }
+    .gallery-grid { gap: 12px; }
+    .gallery-item {
+      border-radius: 14px; border-color: rgba(194, 151, 92, .22);
+      background: #fffaf1; box-shadow: 0 6px 18px rgba(94, 78, 56, .07);
+    }
+    .gallery-item img { border-radius: 12px; }
+
+    .quiz-panel { max-width: 790px; }
+    .quiz-mascot-bar {
+      display: flex; align-items: center; gap: 15px;
+      margin: 0 0 18px; padding: 12px 17px;
+      border: 1px solid rgba(135, 166, 139, .22);
+      border-radius: 20px;
+      background: linear-gradient(110deg, #f8eee3, #eff4e9 72%, #f9f0e9);
+      box-shadow: 0 8px 22px rgba(104, 89, 67, .055);
+    }
+    .quiz-mascot-image {
+      flex: 0 0 76px; width: 76px; height: 76px;
+      display: grid; place-items: center;
+      border-radius: 17px; overflow: hidden;
+      background: rgba(255,255,255,.62);
+    }
+    .quiz-mascot-image img {
+      width: 100%; height: 100%; object-fit: contain;
+      filter: drop-shadow(0 4px 5px rgba(84, 70, 50, .09));
+    }
+    .quiz-mascot-copy { display: flex; flex: 1; flex-direction: column; gap: 6px; min-width: 0; }
+    .quiz-mascot-copy span { color: #b48653; font-size: 10px; letter-spacing: .12em; }
+    .quiz-mascot-copy strong { color: #55745f; font: 500 15px/1.65 var(--serif); }
+    .quiz-mascot-mark { color: rgba(177, 139, 90, .22); font: italic 700 16px Georgia, serif; }
+    .quiz-top { margin-top: 4px; }
+    .quiz-kicker { color: #b48653; letter-spacing: .06em; font-size: 12px; }
+    .quiz-count {
+      padding: 6px 12px; border-radius: 999px;
+      background: rgba(255,255,255,.66); border: 1px solid rgba(131, 160, 135, .18);
+      color: #7d8d80;
+    }
+    .quiz-count strong { color: #66876f; }
+    .progress-track { height: 8px; border-radius: 999px; background: #e7e9dd; }
+    .progress-fill { border-radius: inherit; background: linear-gradient(90deg, #e4b98e, #8dad8e); }
+    .question-card {
+      margin-top: 18px; padding: clamp(23px, 5vw, 42px);
+      border-radius: 26px; border: 1px solid rgba(202, 166, 119, .29);
+      background: rgba(255, 253, 247, .94);
+      box-shadow: 0 16px 38px rgba(104, 89, 67, .075);
+    }
+    .question-card::after {
+      content: "🐾"; position: absolute; top: 18px; right: 24px;
+      font-size: 22px; opacity: .16; transform: rotate(-18deg);
+      pointer-events: none;
+    }
+    .question-card.swap { animation: questionIn .28s ease both; }
+    @keyframes questionIn {
+      from { opacity: .2; transform: translateY(10px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .question-index { color: #b58653; }
+    .question-tag {
+      color: #63816b; background: #eaf1e7;
+      border: 1px solid rgba(124, 158, 130, .16);
+    }
+    .question-title {
+      margin: 22px 0 27px; color: #496a56;
+      font: 500 clamp(22px, 4vw, 31px)/1.62 var(--serif);
+      letter-spacing: .015em;
+    }
+    .option-list { gap: 12px; }
+    .option {
+      align-items: center; min-height: 76px; padding: 16px 17px;
+      border-radius: 18px; border: 1px solid rgba(139, 163, 139, .23);
+      background: linear-gradient(135deg, #fffdf8, #f7f5eb);
+      color: #566a5d;
+      box-shadow: 0 5px 13px rgba(99, 84, 62, .035);
+    }
+    .option:hover {
+      transform: translateY(-2px); border-color: rgba(194, 151, 92, .5);
+      background: linear-gradient(135deg, #fffaf0, #f0f5eb);
+      box-shadow: 0 8px 18px rgba(99, 84, 62, .07);
+    }
+    .option.selected {
+      border-color: #83a38a; background: #edf4e9;
+      box-shadow: inset 0 0 0 1px #83a38a, 0 7px 17px rgba(92, 130, 100, .08);
+    }
+    .option-letter {
+      flex: 0 0 32px; width: 32px; height: 32px;
+      color: #b98752; background: #fff5e8;
+      border: 1px solid rgba(194, 151, 92, .23);
+      font-family: var(--sans); font-size: 14px;
+    }
+    .option.selected .option-letter { color: #fff; background: #82a087; border-color: #82a087; }
+    .option-text { line-height: 1.7; font-size: 14px; }
+    .quiz-controls { margin-top: 19px; }
+    .text-btn {
+      padding: 11px 16px; border-radius: 999px;
+      background: rgba(255,253,247,.76);
+      border: 1px solid rgba(133, 158, 133, .2);
+      color: #64806b; font-weight: 600;
+    }
+    .text-btn:hover:not(:disabled) { background: #eef4ea; }
+    .text-btn:disabled { opacity: .4; }
+    .auto-advance-note { color: #9a9a87; }
+    .auto-advance-note i { background: #91b196; }
+    .quiz-tip { color: #9a9588; letter-spacing: .015em; }
+
+    @media (max-width: 760px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 28px 20px 20px;
+        border-radius: 24px;
+      }
+      .hero-mascot-card {
+        width: min(100%, 265px); min-height: 310px;
+        margin: 5px auto 0; padding: 10px 15px 15px;
+      }
+      .hero-mascot-card img { height: 205px; }
+      .hero-desc { font-size: 14px; margin: 17px 0 21px; }
+      .hero-meta { gap: 7px; margin-bottom: 22px; }
+      .hero-meta span { font-size: 10px; padding: 7px 9px; }
+      .intro-strip { grid-template-columns: 1fr; gap: 9px; }
+      .intro-strip div { padding: 14px 16px; }
+      .quiz-mascot-bar { gap: 11px; padding: 10px 12px; border-radius: 16px; }
+      .quiz-mascot-image { flex-basis: 62px; width: 62px; height: 62px; border-radius: 14px; }
+      .quiz-mascot-copy strong { font-size: 13px; }
+      .quiz-mascot-mark { display: none; }
+      .question-card { padding: 23px 17px; border-radius: 21px; }
+      .option-list { grid-template-columns: 1fr; gap: 9px; }
+      .option { min-height: 64px; padding: 14px 13px; border-radius: 15px; }
+      .option-text { font-size: 13px; }
+      .quiz-controls { align-items: center; }
+    }
+
   </style>
 </head>
 <body>
   <main class="shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">序</span><span>人生主线研究所</span></div>
-      <div class="top-note">A LITTLE QUEST ABOUT YOU</div>
+      <div class="brand"><span class="brand-mark">🐾</span><span>人生主线研究所</span></div>
+      <div class="top-note">MEET YOUR LITTLE QUEST CAT</div>
     </header>
 
     <section id="startView" class="view active" aria-labelledby="mainTitle">
       <div class="hero">
         <div class="hero-content">
-          <div class="eyebrow">LIFE QUEST · 趣味人格测试</div>
+          <div class="eyebrow">🐾 CAT QUEST · 猫咪陪你探索人生</div>
           <h1 id="mainTitle">你的人生<br /><span>主线任务</span><br />是什么？</h1>
-          <p class="hero-desc">有人在开地图，有人在造作品，有人在守护重要的人，也有人只想把人生过成自己的模样。40道生活选择题，看看你正在推进哪一条主线。</p>
+          <p class="hero-desc">喵～欢迎来到人生主线研究所！跟着直觉完成 40 道轻松的小选择，认识藏在你心里的那只主线猫咪，看看你正在书写怎样的人生故事。</p>
           <div class="hero-meta">
-            <span><b>40</b> 道情境选择</span>
-            <span><b>08</b> 种主线原型</span>
+            <span><b>40</b> 道轻松小选择</span>
+            <span><b>08</b> 只主线猫咪</span>
             <span><b>约5</b> 分钟完成</span>
           </div>
-          <button id="startBtn" class="primary-btn" type="button">开启我的人生任务 <span aria-hidden="true">↗</span></button>
-          <div class="hero-foot">NO RIGHT ANSWER · JUST FOLLOW YOUR INSTINCT</div>
+          <button id="startBtn" class="primary-btn" type="button">和猫咪一起出发 <span aria-hidden="true">🐾</span></button>
+          <div class="hero-foot">没有标准答案 · 选最像此刻你的那一项就好</div>
         </div>
+        <aside class="hero-mascot-card" aria-label="猫咪向导">
+          <div class="mascot-speech">喵！准备好认识自己的主线了吗？</div>
+          <img id="welcomeCat" alt="欢迎你的小猫向导" />
+          <div class="mascot-caption"><span>🐾 你的今日搭档</span><strong>先玩一玩，再发现自己。</strong></div>
+          <span class="mascot-spark spark-one">✦</span>
+          <span class="mascot-spark spark-two">✿</span>
+        </aside>
       </div>
       <div class="intro-strip" aria-label="测试说明">
-        <div><strong>不是考试</strong><small>没有标准答案，按你真实的第一反应选择。</small></div>
-        <div><strong>不是定论</strong><small>结果是趣味画像，不代表你只能成为某一种人。</small></div>
-        <div><strong>完全离线</strong><small>无需注册、无需后端，答案只保存在当前页面。</small></div>
+        <div><strong>🐾 跟着直觉选</strong><small>不用纠结太久，第一反应就是很好的线索。</small></div>
+        <div><strong>🌷 答案没有对错</strong><small>这是一场轻松的自我探索，不是考试。</small></div>
+        <div><strong>☁️ 结果只作参考</strong><small>不必被某一种标签定义，你可以一直变化。</small></div>
       </div>
       <section class="archetype-gallery" aria-label="八种人生主线人物图鉴">
-        <div class="gallery-heading"><span>THE CAT CAST OF YOUR STORY</span><h2>八条人生主线，八只专属猫咪</h2><p>每只猫咪都有自己的小世界，也有只属于你的那句主线宣言。</p></div>
+        <div class="gallery-heading"><span>THE CAT CAST OF YOUR STORY</span><h2>认识八只人生主线猫咪</h2><p>每只小猫都有自己的拿手好戏，完成测试后，你会遇见最像你的那一只。</p></div>
         <div class="gallery-grid" id="archetypeGallery"></div>
       </section>
     </section>
 
     <section id="quizView" class="view" aria-label="答题区域">
       <div class="quiz-panel">
+        <div class="quiz-mascot-bar">
+          <div class="quiz-mascot-image"><img id="quizGuideCat" alt="陪你答题的小猫" /></div>
+          <div class="quiz-mascot-copy">
+            <span>🐾 今天的答题搭档</span>
+            <strong id="quizGuideText">喵～不用想太多，选最像你的那一项就好。</strong>
+          </div>
+          <div class="quiz-mascot-mark">MEOW!</div>
+        </div>
         <div class="quiz-top">
-          <div class="quiz-kicker">YOUR STORY IS UNFOLDING</div>
+          <div class="quiz-kicker">🐾 一起完成这场小小探索</div>
           <div class="quiz-count"><strong id="currentNum">01</strong> <span>/ 40</span></div>
         </div>
         <div class="progress-track" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
@@ -448,10 +719,10 @@
           <div class="option-list" id="optionList"></div>
         </article>
         <div class="quiz-controls">
-          <button id="prevBtn" class="text-btn" type="button">← 上一题，返回修改</button>
+          <button id="prevBtn" class="text-btn" type="button">← 上一题，改个答案</button>
           <span class="auto-advance-note"><i></i> 选择任一选项，即自动进入下一题</span>
         </div>
-        <p class="quiz-tip">每题只需选择一次；答错或想法改变时，可随时返回上一题重新选择。</p>
+        <p class="quiz-tip">喵～每道题选一次就会自动前进；想改主意，点「上一题」回来就好。</p>
       </div>
     </section>
 
@@ -696,6 +967,11 @@
     };
     function renderArchetypeGallery() {
       const gallery = document.getElementById("archetypeGallery");
+      const welcomeCat = document.getElementById("welcomeCat");
+      const quizGuideCat = document.getElementById("quizGuideCat");
+      // The connector kitten is used as the friendly guide; result cards remain archetype-specific.
+      if (welcomeCat) welcomeCat.src = characterPortraitArt.connect;
+      if (quizGuideCat) quizGuideCat.src = characterPortraitArt.connect;
       if (!gallery) return;
       Object.keys(archetypeLabels).forEach(key => {
         const item = document.createElement("div");
@@ -739,6 +1015,14 @@
       questionIndex.textContent = `QUESTION ${String(currentIndex + 1).padStart(2, "0")}`;
       questionTag.textContent = q.tag;
       questionTitle.textContent = q.prompt;
+      const guideText = document.getElementById("quizGuideText");
+      if (guideText) {
+        guideText.textContent = currentIndex === 0
+          ? "喵～先从第一道小选择开始，选最自然的那个答案。"
+          : currentIndex === questions.length - 1
+            ? "最后一题啦！选完就能解锁你的专属猫咪档案。"
+            : "答得很棒！不用反复琢磨，跟着第一直觉走就好。";
+      }
       const completed = answers.filter(answer => answer !== null).length;
       const progress = (completed / questions.length) * 100;
       progressFill.style.width = `${progress}%`;
@@ -751,7 +1035,8 @@
         button.setAttribute("aria-pressed", answers[currentIndex] === optionIndex ? "true" : "false");
         const letter = document.createElement("span");
         letter.className = "option-letter";
-        letter.textContent = String.fromCharCode(65 + optionIndex);
+        letter.setAttribute("aria-hidden", "true");
+        letter.textContent = ["🐾", "✿", "✦", "♡"][optionIndex] || "🐾";
         const text = document.createElement("span");
         text.className = "option-text";
         text.textContent = option.label;
